@@ -4,4 +4,4 @@
 #
 # Read it from the tag:
 #   git ls-remote https://github.com/vale-cli/vale.git refs/tags/v<version>^{}
-58f0dbfbce70bb23008a55ae64427858f788ef2e
+fa4ab1466d130de17ea258e01595705a55e7de86
