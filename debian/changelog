@@ -1,3 +1,20 @@
+vale (3.30.0-2) UNRELEASED; urgency=medium
+
+  * Rebuild against Go 1.27.5 and x/net 0.65.0, clearing the HIGH findings
+    that blocked a rebuild of 3.30.0-1. Six were the standard library of
+    1.27.4 (CVE-2026-97044, -97047, -97048, -97049, -97050 and -97053, all
+    fixed in 1.27.5); two more were CVE-2026-97044 and -97047 again, reported
+    a second time against x/net 0.63.0, which carries its own copy of the
+    net/http code they are in. x/crypto rises to 0.62.0 with it, because
+    x/net 0.65.0 requires 0.61.0 or newer.
+  * Take the Go toolchain from this estate's own registry instead of letting
+    GOTOOLCHAIN fetch it mid-build. debian/control now build-depends on
+    golang-1.27, which golang-toolchain-debian publishes, and debian/rules
+    sets GOTOOLCHAIN=local so the build uses that and downloads nothing.
+  * Stop building for noble. No host this estate configures runs 24.04.
+
+ -- Robert August Vincent II (Bob) <pillarsdotnet@gmail.com>  Thu, 17 Dec 2026 15:59:20 -0500
+
 vale (3.30.0-1) UNRELEASED; urgency=medium
 
   * New upstream release, built from the v3.30.0 tag with the same toolchain
